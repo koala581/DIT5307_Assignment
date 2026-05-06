@@ -1,0 +1,91 @@
+﻿<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.checkLogin}" />
+</f:metadata>
+
+<h:head>
+    <title>Training Enrollments</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Training Enrollments</h1>
+            <div class="page-subtitle">View and manage all training enrollment records</div>
+        </div>
+
+        <div class="card">
+            <h:form>
+                <div class="action-bar">
+                    <h:commandButton value="Create New Enrollment"
+                                     action="#{enrollmentBean.prepareCreateEnrollment}"
+                                     styleClass="button-primary" />
+
+                    <h:commandButton value="Back to Welcome"
+                                     action="#{enrollmentBean.goToWelcome}"
+                                     styleClass="button-secondary" />
+
+                    <h:commandButton value="Logout"
+                                     action="#{loginBean.logout}"
+                                     styleClass="button-danger" />
+                </div>
+
+                <h:dataTable value="#{enrollmentBean.allEnrollments}" var="e" styleClass="data-table">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        #{e.id}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Program Name</f:facet>
+                        #{e.programName}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Enrollment Date</f:facet>
+                        #{e.enrollmentDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Training Start Date</f:facet>
+                        #{e.trainingStartDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Total Fee</f:facet>
+                        #{e.totalTrainingFee}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Fully Paid</f:facet>
+                        #{e.fullyPaid}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Payment Overdue</f:facet>
+                        #{e.paymentOverdue}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Action</f:facet>
+                        <h:commandButton value="View Details"
+                                         action="#{enrollmentBean.viewEnrollment(e.id)}"
+                                         styleClass="button-primary" />
+
+                        <h:commandButton value="Edit"
+                                         action="#{enrollmentBean.prepareEditEnrollment(e.id)}"
+                                         styleClass="button-secondary" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+
+</html>

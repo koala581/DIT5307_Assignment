@@ -1,0 +1,40 @@
+﻿<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>HR Staff Login</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>THEi Corporation HR Training System</h1>
+            <div class="page-subtitle">HR Staff Login</div>
+        </div>
+
+        <div class="card">
+            <h:form>
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel value="Username:" />
+                    <h:inputText value="#{loginBean.username}" />
+
+                    <h:outputLabel value="Password:" />
+                    <h:inputSecret value="#{loginBean.password}" />
+                </h:panelGrid>
+
+                <div class="action-bar">
+                    <h:commandButton value="Login" action="#{loginBean.login}" styleClass="button-primary" />
+                </div>
+            </h:form>
+        </div>
+
+        <div class="card warning-box">
+            Test Account: hrstaff / password
+        </div>
+    </div>
+</h:body>
+
+</html>

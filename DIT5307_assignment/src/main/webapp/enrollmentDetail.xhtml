@@ -1,0 +1,177 @@
+﻿<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.checkLogin}" />
+</f:metadata>
+
+<h:head>
+    <title>Enrollment Detail</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Enrollment Detail</h1>
+            <div class="page-subtitle">View and manage one training enrollment record</div>
+        </div>
+
+        <div class="card">
+            <h:form>
+                <h:panelGrid columns="2" rendered="#{enrollmentBean.selectedEnrollment != null}" styleClass="form-grid">
+                    <h:outputLabel value="ID:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.id}" />
+
+                    <h:outputLabel value="Program Name:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.programName}" />
+
+                    <h:outputLabel value="Program Description:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.programDescription}" />
+
+                    <h:outputLabel value="Enrollment Date:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.enrollmentDate}" />
+
+                    <h:outputLabel value="Training Start Date:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.trainingStartDate}" />
+
+                    <h:outputLabel value="Total Training Fee:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.totalTrainingFee}" />
+
+                    <h:outputLabel value="Fully Paid:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.fullyPaid}" />
+
+                    <h:outputLabel value="Payment Overdue:" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.paymentOverdue}" />
+                </h:panelGrid>
+
+                <div class="action-bar">
+                    <h:commandButton value="Edit Enrollment"
+                                     action="#{enrollmentBean.prepareEditEnrollment(enrollmentBean.selectedEnrollment.id)}"
+                                     styleClass="button-secondary" />
+
+                    <h:commandButton value="Mark as Fully Paid"
+                                     action="#{enrollmentBean.markFullyPaid}"
+                                     styleClass="button-warning" />
+
+                    <h:commandButton value="Create New Employee"
+                                     action="#{enrollmentBean.prepareCreateEmployee}"
+                                     styleClass="button-primary" />
+
+                    <h:commandButton value="Add Payment Record"
+                                     action="#{enrollmentBean.prepareAddPayment}"
+                                     styleClass="button-primary" />
+
+                    <h:commandButton value="Back to List"
+                                     action="#{enrollmentBean.goToEnrollmentList}"
+                                     styleClass="button-secondary" />
+
+                    <h:commandButton value="Logout"
+                                     action="#{loginBean.logout}"
+                                     styleClass="button-danger" />
+                </div>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h2>Add Existing Employee to This Enrollment</h2>
+            <h:form>
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel value="Select Employee:" />
+
+                    <h:selectOneMenu value="#{enrollmentBean.selectedEmployeeId}">
+                        <f:selectItem itemValue="#{null}" itemLabel="-- Select Employee --" />
+                        <f:selectItems value="#{enrollmentBean.allEmployees}"
+                                       var="emp"
+                                       itemValue="#{emp.id}"
+                                       itemLabel="#{emp.title} #{emp.lastName} #{emp.firstName} - #{emp.employeeNo}" />
+                    </h:selectOneMenu>
+                </h:panelGrid>
+
+                <div class="action-bar">
+                    <h:commandButton value="Add Selected Employee"
+                                     action="#{enrollmentBean.addSelectedEmployeeToEnrollment}"
+                                     styleClass="button-primary" />
+                </div>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h2>Enrolled Employees</h2>
+            <h:form>
+                <h:dataTable value="#{enrollmentBean.selectedEnrollment.employees}" var="emp" styleClass="data-table">
+                    <h:column>
+                        <f:facet name="header">Employee No</f:facet>
+                        #{emp.employeeNo}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Title</f:facet>
+                        #{emp.title}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Full Name</f:facet>
+                        #{emp.lastName} #{emp.firstName}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Department</f:facet>
+                        #{emp.department}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Mobile</f:facet>
+                        #{emp.mobilePhone}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Email</f:facet>
+                        #{emp.email}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">HKID</f:facet>
+                        #{emp.hkid}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Action</f:facet>
+                        <h:commandButton value="Edit"
+                                         action="#{enrollmentBean.prepareEditEmployee(emp.id)}"
+                                         styleClass="button-secondary" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h2>Fee Payment Records</h2>
+            <h:form>
+                <h:dataTable value="#{enrollmentBean.selectedEnrollment.paymentRecords}" var="p" styleClass="data-table">
+                    <h:column>
+                        <f:facet name="header">Amount Paid</f:facet>
+                        #{p.amountPaid}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Payment Date</f:facet>
+                        #{p.paymentDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Action</f:facet>
+                        <h:commandButton value="Edit"
+                                         action="#{enrollmentBean.prepareEditPayment(p.id)}"
+                                         styleClass="button-secondary" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+
+</html>

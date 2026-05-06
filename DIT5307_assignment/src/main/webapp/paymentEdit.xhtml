@@ -1,0 +1,54 @@
+﻿<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.checkLogin}" />
+</f:metadata>
+
+<h:head>
+    <title>Edit Payment Record</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Edit Payment Record</h1>
+            <div class="page-subtitle">Update existing payment details</div>
+        </div>
+
+        <div class="card">
+            <h:messages styleClass="message-box" />
+
+            <h:form rendered="#{enrollmentBean.editPaymentRecord != null}">
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel value="Payment ID:" />
+                    <h:outputText value="#{enrollmentBean.editPaymentRecord.id}" />
+
+                    <h:outputLabel value="Amount Paid:" />
+                    <h:inputText value="#{enrollmentBean.editPaymentAmountText}" required="true" />
+
+                    <h:outputLabel value="Payment Date:" />
+                    <h:inputText value="#{enrollmentBean.editPaymentDateText}" required="true" />
+                </h:panelGrid>
+
+                <p class="help-text">Payment date format: yyyy-MM-dd, for example 2026-05-06</p>
+
+                <div class="action-bar">
+                    <h:commandButton value="Save Changes"
+                                     action="#{enrollmentBean.updatePayment}"
+                                     styleClass="button-primary" />
+
+                    <h:commandButton value="Cancel"
+                                     action="#{enrollmentBean.goToEnrollmentDetail}"
+                                     styleClass="button-secondary" />
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+
+</html>
