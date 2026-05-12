@@ -10,6 +10,8 @@ import javax.enterprise.context.SessionScoped;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.inject.Named;
+import javax.faces.application.FacesMessage;
+import javax.faces.context.FacesContext;
 /**
  *
  * @author lauti
@@ -31,6 +33,12 @@ public class LoginBean implements Serializable {
         }
 
         loggedIn = false;
+
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                        "Invalid username or password.",
+                        "Please enter the correct HR staff login information."));
+
         return null;
     }
 

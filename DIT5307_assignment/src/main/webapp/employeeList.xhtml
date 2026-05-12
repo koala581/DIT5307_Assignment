@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.checkLogin}" />
+</f:metadata>
+
+<h:head>
+    <title>Employee Management</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+
+    <div class="page-container">
+
+        <div class="page-header">
+            <h1>Employee Management</h1>
+            <p>View, create and edit employee profiles</p>
+        </div>
+
+        <div class="card">
+
+            <h:form>
+                <div class="action-bar">
+                    <h:commandButton value="Create New Employee"
+                                     action="#{enrollmentBean.prepareCreateEmployee}"
+                                     styleClass="button-primary" />
+
+                    <h:commandButton value="Back to Welcome"
+                                     action="#{enrollmentBean.goToWelcome}"
+                                     immediate="true"
+                                     styleClass="button-secondary" />
+
+                    <h:commandButton value="Logout"
+                                     action="#{loginBean.logout}"
+                                     immediate="true"
+                                     styleClass="button-danger" />
+                </div>
+
+                <h:dataTable value="#{enrollmentBean.allEmployees}"
+                             var="emp"
+                             styleClass="data-table">
+
+                    <h:column>
+                        <f:facet name="header">Employee No</f:facet>
+                        #{emp.employeeNo}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Title</f:facet>
+                        #{emp.title}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Full Name</f:facet>
+                        #{emp.lastName} #{emp.firstName}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Department</f:facet>
+                        #{emp.department}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Mobile Phone</f:facet>
+                        #{emp.mobilePhone}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Email</f:facet>
+                        #{emp.email}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">HKID</f:facet>
+                        #{emp.hkid}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Action</f:facet>
+                        <h:commandButton value="Edit"
+                                         action="#{enrollmentBean.prepareEditEmployee(emp.id)}"
+                                         styleClass="button-secondary" />
+                    </h:column>
+
+                </h:dataTable>
+            </h:form>
+
+        </div>
+
+    </div>
+
+</h:body>
+
+</html>

@@ -92,7 +92,7 @@ public class EnrollmentBean implements Serializable {
         enrollmentService.createEmployee(employee);
         employee = new Employee();
 
-        return "enrollmentDetail?faces-redirect=true";
+        return "employeeList?faces-redirect=true";
     }
 
     public List<Employee> getAllEmployees() {
@@ -139,6 +139,10 @@ public class EnrollmentBean implements Serializable {
         }
 
         return "enrollmentDetail?faces-redirect=true";
+    }
+    
+    public String goToEmployeeList() {
+        return "employeeList?faces-redirect=true";
     }
 
     public String goToWelcome() {
@@ -191,7 +195,7 @@ public class EnrollmentBean implements Serializable {
         enrollmentService.updateEmployee(editEmployee);
         editEmployee = null;
 
-        return "enrollmentDetail?faces-redirect=true";
+        return "employeeList?faces-redirect=true";
     }
     
     public String prepareEditPayment(Long paymentId) {

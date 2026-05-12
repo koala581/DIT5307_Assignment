@@ -26,6 +26,10 @@
                     <h:commandButton value="View Training Enrollments"
                                      action="enrollmentList?faces-redirect=true"
                                      styleClass="button-primary" />
+                    
+                    <h:commandButton value="Manage Employees"
+                                     action="#{enrollmentBean.goToEmployeeList}"
+                                     styleClass="button-primary"/>
 
                     <h:commandButton value="Logout"
                                      action="#{loginBean.logout}"

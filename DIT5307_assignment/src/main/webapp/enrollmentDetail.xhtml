@@ -57,9 +57,10 @@
                                      action="#{enrollmentBean.markFullyPaid}"
                                      styleClass="button-warning" />
 
-                    <h:commandButton value="Create New Employee"
-                                     action="#{enrollmentBean.prepareCreateEmployee}"
-                                     styleClass="button-primary" />
+                    <h:commandButton value="Manage Employees"
+                                     action="#{enrollmentBean.goToEmployeeList}"
+                                     immediate="true"
+                                     styleClass="button-secondary" />
 
                     <h:commandButton value="Add Payment Record"
                                      action="#{enrollmentBean.prepareAddPayment}"
