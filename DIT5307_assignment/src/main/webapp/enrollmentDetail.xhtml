@@ -42,7 +42,7 @@
                     <h:outputText value="#{enrollmentBean.selectedEnrollment.totalTrainingFee}" />
 
                     <h:outputLabel value="Fully Paid:" />
-                    <h:outputText value="#{enrollmentBean.selectedEnrollment.fullyPaid}" />
+                    <h:outputText value="#{enrollmentBean.selectedEnrollment.fullyPaid ? 'Paid' : 'Unpaid'}" />
 
                     <h:outputLabel value="Payment Overdue:" />
                     <h:outputText value="#{enrollmentBean.selectedEnrollment.paymentOverdue}" />
@@ -69,6 +69,11 @@
                     <h:commandButton value="Back to List"
                                      action="#{enrollmentBean.goToEnrollmentList}"
                                      styleClass="button-secondary" />
+
+                    <h:commandButton value="Delete Enrollment"
+                                     action="#{enrollmentBean.deleteEnrollment(enrollmentBean.selectedEnrollment.id)}"
+                                     onclick="return confirm('Delete this enrollment? This will not delete employee records.');"
+                                     styleClass="button-danger" />
 
                     <h:commandButton value="Logout"
                                      action="#{loginBean.logout}"
@@ -144,6 +149,10 @@
                         <h:commandButton value="Edit"
                                          action="#{enrollmentBean.prepareEditEmployee(emp.id)}"
                                          styleClass="button-secondary" />
+
+                        <h:commandButton value="Remove"
+                                         action="#{enrollmentBean.removeEmployeeFromEnrollment(emp.id)}"
+                                         styleClass="button-danger" />
                     </h:column>
                 </h:dataTable>
             </h:form>
@@ -168,6 +177,11 @@
                         <h:commandButton value="Edit"
                                          action="#{enrollmentBean.prepareEditPayment(p.id)}"
                                          styleClass="button-secondary" />
+
+                        <h:commandButton value="Delete"
+                                         action="#{enrollmentBean.deletePayment(p.id)}"
+                                         onclick="return confirm('Delete this payment record?');"
+                                         styleClass="button-danger" />
                     </h:column>
                 </h:dataTable>
             </h:form>

@@ -60,6 +60,16 @@ public class PaymentTimerService {
         timerService.createSingleActionTimer(timerDate, config);
     }
 
+    public void cancelReminderTimer(Long enrollmentId) {
+        for (Timer existingTimer : timerService.getTimers()) {
+            Object info = existingTimer.getInfo();
+
+            if (info instanceof Long && info.equals(enrollmentId)) {
+                existingTimer.cancel();
+            }
+        }
+    }
+
     @Timeout
     public void handleTimerTimeout(Timer timer) {
         Long enrollmentId = (Long) timer.getInfo();

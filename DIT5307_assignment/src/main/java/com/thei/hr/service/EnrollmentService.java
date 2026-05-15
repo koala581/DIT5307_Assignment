@@ -48,6 +48,18 @@ public class EnrollmentService {
         return managedEnrollment;
     }
 
+    public void deleteEnrollment(Long enrollmentId) {
+        TrainingEnrollment enrollment = em.find(TrainingEnrollment.class, enrollmentId);
+
+        if (enrollment == null) {
+            return;
+        }
+
+        paymentTimerService.cancelReminderTimer(enrollmentId);
+        enrollment.getEmployees().clear();
+        em.remove(enrollment);
+    }
+
     public TrainingEnrollment findEnrollment(Long id) {
         TrainingEnrollment enrollment = em.find(TrainingEnrollment.class, id);
 
@@ -68,8 +80,35 @@ public class EnrollmentService {
                 .getResultList();
     }
 
-    public void createEmployee(Employee employee) {
+    public boolean employeeNoExists(String employeeNo) {
+        Long count = em.createQuery(
+                "SELECT COUNT(e) FROM Employee e WHERE e.employeeNo = :employeeNo",
+                Long.class)
+                .setParameter("employeeNo", employeeNo)
+                .getSingleResult();
+
+        return count > 0;
+    }
+
+    public boolean employeeNoExistsForOtherEmployee(String employeeNo, Long employeeId) {
+        Long count = em.createQuery(
+                "SELECT COUNT(e) FROM Employee e " +
+                "WHERE e.employeeNo = :employeeNo AND e.id <> :employeeId",
+                Long.class)
+                .setParameter("employeeNo", employeeNo)
+                .setParameter("employeeId", employeeId)
+                .getSingleResult();
+
+        return count > 0;
+    }
+
+    public boolean createEmployee(Employee employee) {
+        if (employeeNoExists(employee.getEmployeeNo())) {
+            return false;
+        }
+
         em.persist(employee);
+        return true;
     }
 
     public Employee findEmployee(Long id) {
@@ -109,6 +148,24 @@ public class EnrollmentService {
         }
     }
 
+    public void removeEmployeeFromEnrollment(Long enrollmentId, Long employeeId) {
+        TrainingEnrollment enrollment = em.find(TrainingEnrollment.class, enrollmentId);
+
+        if (enrollment == null || employeeId == null) {
+            return;
+        }
+
+        for (int i = 0; i < enrollment.getEmployees().size(); i++) {
+            Employee existingEmployee = enrollment.getEmployees().get(i);
+
+            if (existingEmployee.getId().equals(employeeId)) {
+                enrollment.getEmployees().remove(i);
+                em.merge(enrollment);
+                break;
+            }
+        }
+    }
+
     public void addPaymentRecord(Long enrollmentId, FeePaymentRecord paymentRecord) {
         TrainingEnrollment enrollment = em.find(TrainingEnrollment.class, enrollmentId);
 
@@ -123,8 +180,13 @@ public class EnrollmentService {
         em.merge(enrollment);
     }
     
-        public void updateEmployee(Employee employee) {
-    em.merge(employee);
+    public boolean updateEmployee(Employee employee) {
+        if (employeeNoExistsForOtherEmployee(employee.getEmployeeNo(), employee.getId())) {
+            return false;
+        }
+
+        em.merge(employee);
+        return true;
     }
 
     public FeePaymentRecord findPaymentRecord(Long id) {
@@ -133,6 +195,23 @@ public class EnrollmentService {
 
     public void updatePaymentRecord(FeePaymentRecord paymentRecord) {
         em.merge(paymentRecord);
+    }
+
+    public void deletePaymentRecord(Long paymentRecordId) {
+        FeePaymentRecord paymentRecord = em.find(FeePaymentRecord.class, paymentRecordId);
+
+        if (paymentRecord == null) {
+            return;
+        }
+
+        TrainingEnrollment enrollment = paymentRecord.getTrainingEnrollment();
+
+        if (enrollment != null) {
+            enrollment.getPaymentRecords().remove(paymentRecord);
+            em.merge(enrollment);
+        }
+
+        em.remove(paymentRecord);
     }
 
     public List<FeePaymentRecord> findPaymentsByEnrollment(Long enrollmentId) {

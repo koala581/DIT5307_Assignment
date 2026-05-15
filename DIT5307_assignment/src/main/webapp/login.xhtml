@@ -1,4 +1,4 @@
-﻿<?xml version='1.0' encoding='UTF-8' ?>
+<?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html">
@@ -16,14 +16,27 @@
         </div>
 
         <div class="card">
-            <h:form>
-                <h:messages styleClass="error-message" globalOnly="true" />
-                <h:panelGrid columns="2" styleClass="form-grid">
-                    <h:outputLabel value="Username:" />
-                    <h:inputText value="#{loginBean.username}" />
+            <h:form id="loginForm">
+                <h:messages globalOnly="true" styleClass="error-message" />
 
-                    <h:outputLabel value="Password:" />
-                    <h:inputSecret value="#{loginBean.password}" />
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel for="username" value="Username:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="username"
+                                     value="#{loginBean.username}"
+                                     required="true"
+                                     requiredMessage="Username is required." />
+                        <h:message for="username" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="password" value="Password:" />
+                    <h:panelGroup layout="block">
+                        <h:inputSecret id="password"
+                                       value="#{loginBean.password}"
+                                       required="true"
+                                       requiredMessage="Password is required." />
+                        <h:message for="password" styleClass="field-error" />
+                    </h:panelGroup>
                 </h:panelGrid>
 
                 <div class="action-bar">

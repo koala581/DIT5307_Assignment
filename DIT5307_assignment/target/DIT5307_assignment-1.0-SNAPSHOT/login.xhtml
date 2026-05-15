@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+<h:head>
+    <title>HR Staff Login</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>THEi Corporation HR Training System</h1>
+            <div class="page-subtitle">HR Staff Login</div>
+        </div>
+
+        <div class="card">
+            <h:form id="loginForm">
+                <h:messages globalOnly="true" styleClass="error-message" />
+
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel for="username" value="Username:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="username"
+                                     value="#{loginBean.username}"
+                                     required="true"
+                                     requiredMessage="Username is required." />
+                        <h:message for="username" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="password" value="Password:" />
+                    <h:panelGroup layout="block">
+                        <h:inputSecret id="password"
+                                       value="#{loginBean.password}"
+                                       required="true"
+                                       requiredMessage="Password is required." />
+                        <h:message for="password" styleClass="field-error" />
+                    </h:panelGroup>
+                </h:panelGrid>
+
+                <div class="action-bar">
+                    <h:commandButton value="Login" action="#{loginBean.login}" styleClass="button-primary" />
+                </div>
+            </h:form>
+        </div>
+
+        <div class="card warning-box">
+            Test Account: hrstaff / password
+        </div>
+    </div>
+</h:body>
+
+</html>

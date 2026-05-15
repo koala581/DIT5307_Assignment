@@ -1,4 +1,4 @@
-﻿<?xml version='1.0' encoding='UTF-8' ?>
+<?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
@@ -21,18 +21,36 @@
         </div>
 
         <div class="card">
-            <h:messages styleClass="message-box" />
+            <h:form id="paymentEditForm" rendered="#{enrollmentBean.editPaymentRecord != null}">
+                <h:messages globalOnly="true" styleClass="error-message" />
 
-            <h:form rendered="#{enrollmentBean.editPaymentRecord != null}">
                 <h:panelGrid columns="2" styleClass="form-grid">
                     <h:outputLabel value="Payment ID:" />
                     <h:outputText value="#{enrollmentBean.editPaymentRecord.id}" />
 
-                    <h:outputLabel value="Amount Paid:" />
-                    <h:inputText value="#{enrollmentBean.editPaymentAmountText}" required="true" />
+                    <h:outputLabel for="amountPaid" value="Amount Paid:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="amountPaid"
+                                     value="#{enrollmentBean.editPaymentAmountText}"
+                                     required="true"
+                                     requiredMessage="Amount Paid is required."
+                                     validatorMessage="Amount Paid must be a valid number greater than 0, for example 1200 or 1200.50.">
+                            <f:validateRegex pattern="[0-9]+([.][0-9]{1,2})?" />
+                        </h:inputText>
+                        <h:message for="amountPaid" styleClass="field-error" />
+                    </h:panelGroup>
 
-                    <h:outputLabel value="Payment Date:" />
-                    <h:inputText value="#{enrollmentBean.editPaymentDateText}" required="true" />
+                    <h:outputLabel for="paymentDate" value="Payment Date:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="paymentDate"
+                                     value="#{enrollmentBean.editPaymentDateText}"
+                                     required="true"
+                                     requiredMessage="Payment Date is required."
+                                     validatorMessage="Payment Date must use yyyy-MM-dd format, for example 2026-05-06.">
+                            <f:validateRegex pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" />
+                        </h:inputText>
+                        <h:message for="paymentDate" styleClass="field-error" />
+                    </h:panelGroup>
                 </h:panelGrid>
 
                 <p class="help-text">Payment date format: yyyy-MM-dd, for example 2026-05-06</p>
@@ -44,7 +62,7 @@
 
                     <h:commandButton value="Cancel"
                                      action="#{enrollmentBean.goToEnrollmentDetail}"
-                                     immediate="true"   
+                                     immediate="true"
                                      styleClass="button-secondary" />
                 </div>
             </h:form>

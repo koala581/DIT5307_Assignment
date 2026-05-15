@@ -1,0 +1,73 @@
+﻿<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.checkLogin}" />
+</f:metadata>
+
+<h:head>
+    <title>Welcome</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Welcome, HR Staff</h1>
+            <div class="page-subtitle">HR Training Enrollment Dashboard</div>
+        </div>
+
+        <div class="card">
+            <h:form>
+                <div class="action-bar">
+                    <h:commandButton value="View Training Enrollments"
+                                     action="enrollmentList?faces-redirect=true"
+                                     styleClass="button-primary" />
+                    
+                    <h:commandButton value="Manage Employees"
+                                     action="#{enrollmentBean.goToEmployeeList}"
+                                     styleClass="button-primary"/>
+
+                    <h:commandButton value="Logout"
+                                     action="#{loginBean.logout}"
+                                     styleClass="button-danger" />
+                </div>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h2>Payment Warnings</h2>
+            <div class="warning-box">Active warnings for enrollments that need payment attention.</div>
+            <h:form>
+                <h:dataTable value="#{warningBean.activeWarnings}" var="warning" styleClass="data-table">
+                    <h:column>
+                        <f:facet name="header">Program</f:facet>
+                        #{warning.trainingEnrollment.programName}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Training Start Date</f:facet>
+                        #{warning.trainingEnrollment.trainingStartDate}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Warning Message</f:facet>
+                        #{warningBean.getWarningMessage(warning)}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">Action</f:facet>
+                        <h:commandButton value="View Details"
+                                         action="#{enrollmentBean.viewEnrollment(warning.trainingEnrollment.id)}"
+                                         styleClass="button-warning" />
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+
+</html>

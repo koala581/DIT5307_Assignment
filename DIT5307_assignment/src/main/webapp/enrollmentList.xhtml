@@ -64,7 +64,7 @@
 
                     <h:column>
                         <f:facet name="header">Fully Paid</f:facet>
-                        #{e.fullyPaid}
+                        #{e.fullyPaid ? 'Paid' : 'Unpaid'}
                     </h:column>
 
                     <h:column>
@@ -81,6 +81,11 @@
                         <h:commandButton value="Edit"
                                          action="#{enrollmentBean.prepareEditEnrollment(e.id)}"
                                          styleClass="button-secondary" />
+
+                        <h:commandButton value="Delete"
+                                         action="#{enrollmentBean.deleteEnrollment(e.id)}"
+                                         onclick="return confirm('Delete this enrollment? This will not delete employee records.');"
+                                         styleClass="button-danger" />
                     </h:column>
                 </h:dataTable>
             </h:form>

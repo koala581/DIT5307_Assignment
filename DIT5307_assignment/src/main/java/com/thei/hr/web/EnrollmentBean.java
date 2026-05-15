@@ -11,9 +11,12 @@ import com.thei.hr.service.EnrollmentService;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import javax.ejb.EJB;
 import javax.enterprise.context.SessionScoped;
+import javax.faces.application.FacesMessage;
+import javax.faces.context.FacesContext;
 import javax.inject.Named;
 
 /**
@@ -55,7 +58,15 @@ public class EnrollmentBean implements Serializable {
     }
 
     public String saveEnrollment() {
-        LocalDate trainingStartDate = LocalDate.parse(trainingStartDateText);
+        LocalDate trainingStartDate = parseDateOrAddMessage(
+                trainingStartDateText,
+                "enrollmentForm:trainingStartDate",
+                "Training Start Date must use yyyy-MM-dd format, for example 2026-06-30.");
+
+        if (trainingStartDate == null) {
+            return null;
+        }
+
         enrollment.setTrainingStartDate(trainingStartDate);
 
         enrollmentService.createEnrollment(enrollment);
@@ -89,7 +100,13 @@ public class EnrollmentBean implements Serializable {
     }
 
     public String saveEmployee() {
-        enrollmentService.createEmployee(employee);
+        boolean created = enrollmentService.createEmployee(employee);
+
+        if (!created) {
+            addDuplicateEmployeeNoMessage();
+            return null;
+        }
+
         employee = new Employee();
 
         return "employeeList?faces-redirect=true";
@@ -109,6 +126,14 @@ public class EnrollmentBean implements Serializable {
         return "enrollmentDetail?faces-redirect=true";
     }
 
+    public String removeEmployeeFromEnrollment(Long employeeId) {
+        if (selectedEnrollmentId != null && employeeId != null) {
+            enrollmentService.removeEmployeeFromEnrollment(selectedEnrollmentId, employeeId);
+        }
+
+        return "enrollmentDetail?faces-redirect=true";
+    }
+
     public String prepareAddPayment() {
         paymentRecord = new FeePaymentRecord();
         paymentDateText = LocalDate.now().toString();
@@ -118,8 +143,18 @@ public class EnrollmentBean implements Serializable {
     }
 
     public String savePayment() {
-        BigDecimal amount = new BigDecimal(paymentAmountText);
-        LocalDate paymentDate = LocalDate.parse(paymentDateText);
+        BigDecimal amount = parseAmountOrAddMessage(
+                paymentAmountText,
+                "paymentForm:amountPaid",
+                "Amount Paid must be a valid number greater than 0, for example 1200 or 1200.50.");
+        LocalDate paymentDate = parseDateOrAddMessage(
+                paymentDateText,
+                "paymentForm:paymentDate",
+                "Payment Date must use yyyy-MM-dd format, for example 2026-05-06.");
+
+        if (amount == null || paymentDate == null) {
+            return null;
+        }
 
         paymentRecord.setAmountPaid(amount);
         paymentRecord.setPaymentDate(paymentDate);
@@ -171,7 +206,15 @@ public class EnrollmentBean implements Serializable {
     }
 
     public String updateEnrollment() {
-        LocalDate trainingStartDate = LocalDate.parse(editTrainingStartDateText);
+        LocalDate trainingStartDate = parseDateOrAddMessage(
+                editTrainingStartDateText,
+                "enrollmentEditForm:trainingStartDate",
+                "Training Start Date must use yyyy-MM-dd format, for example 2026-06-30.");
+
+        if (trainingStartDate == null) {
+            return null;
+        }
+
         editEnrollment.setTrainingStartDate(trainingStartDate);
 
         enrollmentService.updateEnrollment(editEnrollment);
@@ -179,6 +222,18 @@ public class EnrollmentBean implements Serializable {
         selectedEnrollmentId = editEnrollment.getId();
 
         return "enrollmentDetail?faces-redirect=true";
+    }
+
+    public String deleteEnrollment(Long enrollmentId) {
+        if (enrollmentId != null) {
+            enrollmentService.deleteEnrollment(enrollmentId);
+
+            if (enrollmentId.equals(selectedEnrollmentId)) {
+                selectedEnrollmentId = null;
+            }
+        }
+
+        return "enrollmentList?faces-redirect=true";
     }
     
     public String prepareEditEmployee(Long employeeId) {
@@ -192,7 +247,13 @@ public class EnrollmentBean implements Serializable {
     }
 
     public String updateEmployee() {
-        enrollmentService.updateEmployee(editEmployee);
+        boolean updated = enrollmentService.updateEmployee(editEmployee);
+
+        if (!updated) {
+            addDuplicateEmployeeNoMessage();
+            return null;
+        }
+
         editEmployee = null;
 
         return "employeeList?faces-redirect=true";
@@ -212,8 +273,18 @@ public class EnrollmentBean implements Serializable {
     }
 
     public String updatePayment() {
-        BigDecimal amount = new BigDecimal(editPaymentAmountText);
-        LocalDate paymentDate = LocalDate.parse(editPaymentDateText);
+        BigDecimal amount = parseAmountOrAddMessage(
+                editPaymentAmountText,
+                "paymentEditForm:amountPaid",
+                "Amount Paid must be a valid number greater than 0, for example 1200 or 1200.50.");
+        LocalDate paymentDate = parseDateOrAddMessage(
+                editPaymentDateText,
+                "paymentEditForm:paymentDate",
+                "Payment Date must use yyyy-MM-dd format, for example 2026-05-06.");
+
+        if (amount == null || paymentDate == null) {
+            return null;
+        }
 
         editPaymentRecord.setAmountPaid(amount);
         editPaymentRecord.setPaymentDate(paymentDate);
@@ -225,6 +296,51 @@ public class EnrollmentBean implements Serializable {
         editPaymentDateText = null;
 
         return "enrollmentDetail?faces-redirect=true";
+    }
+
+    public String deletePayment(Long paymentId) {
+        if (paymentId != null) {
+            enrollmentService.deletePaymentRecord(paymentId);
+        }
+
+        return "enrollmentDetail?faces-redirect=true";
+    }
+
+    private LocalDate parseDateOrAddMessage(String text, String clientId, String message) {
+        try {
+            return LocalDate.parse(text);
+        } catch (DateTimeParseException | NullPointerException e) {
+            addFieldError(clientId, message);
+            return null;
+        }
+    }
+
+    private BigDecimal parseAmountOrAddMessage(String text, String clientId, String message) {
+        try {
+            BigDecimal amount = new BigDecimal(text);
+
+            if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+                addFieldError(clientId, message);
+                return null;
+            }
+
+            return amount;
+        } catch (NumberFormatException | NullPointerException e) {
+            addFieldError(clientId, message);
+            return null;
+        }
+    }
+
+    private void addFieldError(String clientId, String message) {
+        FacesContext.getCurrentInstance().addMessage(clientId,
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, message, message));
+    }
+
+    private void addDuplicateEmployeeNoMessage() {
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_ERROR,
+                        "Employee No already exists. Please enter a different Employee No.",
+                        "Employee No already exists. Please enter a different Employee No."));
     }
 
     public TrainingEnrollment getEnrollment() {

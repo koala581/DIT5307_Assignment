@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.checkLogin}" />
+</f:metadata>
+
+<h:head>
+    <title>Edit Employee</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body>
+    <div class="page-container">
+        <div class="page-header">
+            <h1>Edit Employee</h1>
+            <div class="page-subtitle">Update employee information</div>
+        </div>
+
+        <div class="card">
+            <h:form id="employeeEditForm" rendered="#{enrollmentBean.editEmployee != null}">
+                <h:messages globalOnly="true"
+                            showSummary="true"
+                            showDetail="false"
+                            styleClass="error-message" />
+
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputLabel value="Employee ID:" />
+                    <h:outputText value="#{enrollmentBean.editEmployee.id}" />
+
+                    <h:outputLabel for="title" value="Title:" />
+                    <h:panelGroup layout="block">
+                        <h:selectOneMenu id="title"
+                                         value="#{enrollmentBean.editEmployee.title}"
+                                         required="true"
+                                         requiredMessage="Title is required.">
+                            <f:selectItem itemValue="MR" itemLabel="MR" />
+                            <f:selectItem itemValue="MS" itemLabel="MS" />
+                            <f:selectItem itemValue="MRS" itemLabel="MRS" />
+                            <f:selectItem itemValue="DR" itemLabel="DR" />
+                        </h:selectOneMenu>
+                        <h:message for="title" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="lastName" value="Last Name:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="lastName"
+                                     value="#{enrollmentBean.editEmployee.lastName}"
+                                     required="true"
+                                     requiredMessage="Last Name is required." />
+                        <h:message for="lastName" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="firstName" value="First Name:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="firstName"
+                                     value="#{enrollmentBean.editEmployee.firstName}"
+                                     required="true"
+                                     requiredMessage="First Name is required." />
+                        <h:message for="firstName" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="employeeNo" value="Employee No:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="employeeNo"
+                                     value="#{enrollmentBean.editEmployee.employeeNo}"
+                                     required="true"
+                                     requiredMessage="Employee No is required." />
+                        <h:message for="employeeNo" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="department" value="Department:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="department"
+                                     value="#{enrollmentBean.editEmployee.department}"
+                                     required="true"
+                                     requiredMessage="Department is required." />
+                        <h:message for="department" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="mobilePhone" value="Mobile Phone:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="mobilePhone"
+                                     value="#{enrollmentBean.editEmployee.mobilePhone}"
+                                     required="true"
+                                     requiredMessage="Mobile Phone is required."
+                                     validatorMessage="Mobile Phone must be exactly 8 digits.">
+                            <f:validateRegex pattern="[0-9]{8}" />
+                        </h:inputText>
+                        <h:message for="mobilePhone" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="email" value="Email:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="email"
+                                     value="#{enrollmentBean.editEmployee.email}"
+                                     required="true"
+                                     requiredMessage="Email is required."
+                                     validatorMessage="Email must be a valid email address, for example staff@example.com.">
+                            <f:validateRegex pattern="^[^@ ]+@[^@ ]+[.][^@ ]+$" />
+                        </h:inputText>
+                        <h:message for="email" styleClass="field-error" />
+                    </h:panelGroup>
+
+                    <h:outputLabel for="hkid" value="HKID:" />
+                    <h:panelGroup layout="block">
+                        <h:inputText id="hkid"
+                                     value="#{enrollmentBean.editEmployee.hkid}"
+                                     required="true"
+                                     requiredMessage="HKID is required." />
+                        <h:message for="hkid" styleClass="field-error" />
+                    </h:panelGroup>
+                </h:panelGrid>
+
+                <p class="help-text">Mobile phone must be 8 digits. Example: 91234567</p>
+
+                <div class="action-bar">
+                    <h:commandButton value="Save Changes"
+                                     action="#{enrollmentBean.updateEmployee}"
+                                     styleClass="button-primary" />
+
+                    <h:commandButton value="Cancel"
+                                     action="#{enrollmentBean.goToEmployeeList}"
+                                     immediate="true"
+                                     styleClass="button-secondary" />
+                </div>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+
+</html>
